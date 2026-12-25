@@ -1,0 +1,61 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC26/repo",
+  "files_scanned": 18,
+  "summary": {
+    "CL-07": 1
+  },
+  "findings": [
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC26/repo/preprocess/ExtractVitFeature.py",
+      "line": 122,
+      "confidence": "medium",
+      "message": "StandardScaler.fit() is fitted on validation data (np_vit[:val_start, feature_idx].reshape(-1, 1)), which is then used for evaluation or model selection.",
+      "snippet": "scaler = StandardScaler().fit(np_vit[:val_start, feature_idx].reshape(-1, 1))",
+      "pattern": "fit-on-validation",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 122,
+      "segment": [
+        {
+          "line": 120,
+          "code": "        print(np_vit[:val_start, feature_idx].shape)",
+          "flagged": false
+        },
+        {
+          "line": 121,
+          "code": "        print(np_vit[:val_start, feature_idx].reshape(-1, 1).shape)",
+          "flagged": false
+        },
+        {
+          "line": 122,
+          "code": "        scaler = StandardScaler().fit(np_vit[:val_start, feature_idx].reshape(-1, 1))",
+          "flagged": true
+        },
+        {
+          "line": 123,
+          "code": "        for start, end in zip(",
+          "flagged": false
+        },
+        {
+          "line": 124,
+          "code": "            [0, val_start, test_start], [val_start, test_start, size]",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "A scaler, imputer or encoder is fitted on validation data.",
+      "why": "The test set's statistics shape the inputs the model is evaluated on, and the test rows are scaled differently from training rows.",
+      "how": [
+        "Fit on training data only: scaler.fit(X_train).",
+        "Apply to test with transform(X_test), never fit_transform."
+      ],
+      "example_before": "X_val_s = scaler.fit_transform(X_val)",
+      "example_after": "scaler.fit(X_train)\nX_val_s = scaler.transform(X_val)"
+    }
+  ],
+  "errors": []
+}

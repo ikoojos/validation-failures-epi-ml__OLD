@@ -1,0 +1,14 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC06/repo",
+  "files_scanned": 22,
+  "summary": {},
+  "findings": [],
+  "errors": [
+    {
+      "file": "SC06/repo/dl_time/config.py",
+      "error": "SyntaxError: invalid syntax (line 17)"
+    }
+  ]
+}

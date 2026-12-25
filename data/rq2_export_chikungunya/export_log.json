@@ -1,0 +1,125 @@
+{
+ "2015": {
+  "records": 53271,
+  "classi_fin": {
+   "8 ": 18178,
+   "1 ": 18077,
+   "2 ": 13602,
+   "  ": 1553,
+   "5 ": 1191,
+   "13": 670
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 207
+ },
+ "2016": {
+  "records": 316602,
+  "classi_fin": {
+   "13": 89546,
+   "1 ": 70727,
+   "5 ": 45368,
+   "  ": 41356,
+   "8 ": 37473,
+   "2 ": 32131,
+   "10": 1
+  },
+  "dropped_missing": 5,
+  "dropped_lag_out_of_range": 1506
+ },
+ "2017": {
+  "records": 247662,
+  "classi_fin": {
+   "13": 166345,
+   "5 ": 59634,
+   "  ": 21633,
+   "1 ": 22,
+   "8 ": 16,
+   "2 ": 12
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 1299
+ },
+ "2018": {
+  "records": 118779,
+  "classi_fin": {
+   "13": 74562,
+   "5 ": 30687,
+   "  ": 13530
+  },
+  "dropped_missing": 3,
+  "dropped_lag_out_of_range": 783
+ },
+ "2019": {
+  "records": 178147,
+  "classi_fin": {
+   "13": 103579,
+   "5 ": 46348,
+   "  ": 28218,
+   "8 ": 1,
+   "10": 1
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 0
+ },
+ "2020": {
+  "records": 112481,
+  "classi_fin": {
+   "13": 51769,
+   "5 ": 31015,
+   "  ": 29639,
+   "0 ": 58
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 65
+ },
+ "2021": {
+  "records": 134414,
+  "classi_fin": {
+   "13": 71686,
+   "5 ": 43458,
+   "  ": 19236,
+   "0 ": 30,
+   "!\u00f6": 1,
+   "\u00ad\u0084": 1,
+   "8 ": 1,
+   "H0": 1
+  },
+  "dropped_missing": 4,
+  "dropped_lag_out_of_range": 5
+ },
+ "2022": {
+  "records": 274331,
+  "classi_fin": {
+   "13": 148605,
+   "5 ": 99579,
+   "  ": 26069,
+   "0 ": 74,
+   "1 ": 2,
+   "8 ": 1,
+   "2 ": 1
+  },
+  "dropped_missing": 2,
+  "dropped_lag_out_of_range": 5
+ },
+ "2023": {
+  "records": 266442,
+  "classi_fin": {
+   "13": 130196,
+   "5 ": 108044,
+   "  ": 27817,
+   "0 ": 385
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 4
+ },
+ "2024": {
+  "records": 426214,
+  "classi_fin": {
+   "13": 232047,
+   "5 ": 162176,
+   "  ": 31991
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 0
+ }
+}

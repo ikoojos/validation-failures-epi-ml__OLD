@@ -1,0 +1,14 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC27/repo/Models/Deep_Learning_Models.py",
+  "files_scanned": 1,
+  "summary": {},
+  "findings": [],
+  "errors": [
+    {
+      "file": "SC27/repo/Models/Deep_Learning_Models.py",
+      "error": "SyntaxError: positional argument follows keyword argument (line 25)"
+    }
+  ]
+}

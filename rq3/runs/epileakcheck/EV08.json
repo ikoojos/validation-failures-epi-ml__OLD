@@ -1,0 +1,485 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC14/repo",
+  "files_scanned": 13,
+  "summary": {
+    "CL-05": 1,
+    "CL-07": 4,
+    "CL-10": 1,
+    "FM2": 1
+  },
+  "findings": [
+    {
+      "rule": "CL-10",
+      "name": "Outbreak threshold set from the evaluation data",
+      "file": "SC14/repo/src/dashboard/app.py",
+      "line": 166,
+      "confidence": "medium",
+      "message": "The threshold 'threshold' is a quantile of the full series, evaluation period included.",
+      "snippet": "threshold = latest[\"risk_score\"].quantile(threshold_percentile / 100)",
+      "pattern": "threshold-from-full-series",
+      "kn_type": "L1.2",
+      "fix": "Fix outbreak or alert thresholds from training data (or an external rule) before scoring.",
+      "end_line": 166,
+      "segment": [
+        {
+          "line": 164,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 165,
+          "code": "    latest[\"risk_class\"] = latest[\"risk_score\"].apply(classify_risk)",
+          "flagged": false
+        },
+        {
+          "line": 166,
+          "code": "    threshold = latest[\"risk_score\"].quantile(threshold_percentile / 100)",
+          "flagged": true
+        },
+        {
+          "line": 167,
+          "code": "    latest[\"is_hotspot\"] = latest[\"risk_score\"] >= threshold",
+          "flagged": false
+        },
+        {
+          "line": 168,
+          "code": "    return latest.sort_values(\"risk_score\", ascending=False)",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "An outbreak or alert threshold is computed from the whole series, evaluation period included.",
+      "why": "Event labels in the test period depend on the test period's own distribution. F1 and recall are computed against a threshold no forecaster could have set in advance.",
+      "how": [
+        "Compute the threshold from training years only (or use an external, fixed rule).",
+        "Keep it fixed when scoring the test period."
+      ],
+      "example_before": "threshold = df[\"cases\"].quantile(0.75)",
+      "example_after": "threshold = train[\"cases\"].quantile(0.75)"
+    },
+    {
+      "rule": "FM2",
+      "name": "Notification lag ignored",
+      "file": "SC14/repo/src/data/download_data.py",
+      "line": 14,
+      "confidence": "medium",
+      "message": "Data come from a source that revises past counts (CSSEGISandData) and are downloaded as the latest snapshot; back-tests and test scores then use values that were not available at each forecast date.",
+      "snippet": "\"jhu_cases\": \"https://github.com/CSSEGISandData/COVID-19/raw/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv\",",
+      "pattern": "latest-vintage-revisable-source",
+      "kn_type": "L3.1",
+      "fix": "Evaluate on data as it was known at each forecast origin (vintages / as-of snapshots), or exclude or nowcast the most recent, still-incomplete periods.",
+      "end_line": 17,
+      "segment": [
+        {
+          "line": 11,
+          "code": "logger = logging.getLogger(__name__)",
+          "flagged": false
+        },
+        {
+          "line": 12,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 13,
+          "code": "DATA_URLS = {",
+          "flagged": true
+        },
+        {
+          "line": 14,
+          "code": "    \"jhu_cases\": \"https://github.com/CSSEGISandData/COVID-19/raw/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv\",",
+          "flagged": true
+        },
+        {
+          "line": 15,
+          "code": "    \"owid\": \"https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv\",",
+          "flagged": true
+        },
+        {
+          "line": 16,
+          "code": "    \"google_mobility\": \"https://www.gstatic.com/covid19/mobility/Global_Mobility_Report.csv\",",
+          "flagged": true
+        },
+        {
+          "line": 17,
+          "code": "}",
+          "flagged": true
+        },
+        {
+          "line": 18,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 19,
+          "code": "",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Data are downloaded as the latest snapshot of a source that revises past counts, and used for back-tests.",
+      "why": "Every past forecast date is evaluated on values that were corrected later. Inputs at each origin look cleaner and more complete than they were, so back-test errors are optimistic.",
+      "how": [
+        "Use the source's versioned data (e.g. Delphi epidata issues=/as_of=, Forecast Hub truth by date, archived snapshots in the repository's history).",
+        "For each origin, train only on the vintage available at that date.",
+        "If no vintages exist, state the limitation and evaluate only recent origins with a delay buffer."
+      ],
+      "example_before": "df = pd.read_csv(\"https://raw.githubusercontent.com/CSSEGISandData/.../time_series.csv\")",
+      "example_after": "for origin in origins:\n    df = load_snapshot(as_of=origin)      # the data as published on that date\n    model.fit(features(df, origin), target(df, origin))"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC14/repo/src/data/preprocess.py",
+      "line": 241,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "lambda x: x.interpolate(method=\"linear\").ffill().bfill().fillna(0)",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 242,
+      "segment": [
+        {
+          "line": 238,
+          "code": "    for col in cols_to_interpolate:",
+          "flagged": false
+        },
+        {
+          "line": 239,
+          "code": "        if col in merged.columns:",
+          "flagged": false
+        },
+        {
+          "line": 240,
+          "code": "            merged[col] = merged.groupby(\"Country/Region\")[col].transform(",
+          "flagged": true
+        },
+        {
+          "line": 241,
+          "code": "                lambda x: x.interpolate(method=\"linear\").ffill().bfill().fillna(0)",
+          "flagged": true
+        },
+        {
+          "line": 242,
+          "code": "            )",
+          "flagged": true
+        },
+        {
+          "line": 243,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 244,
+          "code": "    features_to_smooth = [\"new_cases\"] + [c for c in mobility_cols if c in merged.columns]",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-05",
+      "name": "Covariates aligned to future weeks",
+      "file": "SC14/repo/src/data/preprocess.py",
+      "line": 251,
+      "confidence": "low",
+      "message": "Inputs ['temperature_avg', 'temperature_min', 'temperature_max', 'humidity_avg', 'precipitation'] are covariates of the same period as the target ['new_cases', 'total_cases'] (no lag, and the target is not shifted forward). They are not known when the forecast is made unless they are themselves forecasts. (The repository also builds sliding windows, which may lag these inputs.)",
+      "snippet": "env_features = [",
+      "pattern": "same-period-covariates",
+      "kn_type": "L3.1",
+      "fix": "Lag every covariate by at least the forecast horizon, or use values that are themselves forecasts available at the forecast origin.",
+      "end_line": 258,
+      "segment": [
+        {
+          "line": 249,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 250,
+          "code": "    # Smooth environmental features for more stable patterns",
+          "flagged": false
+        },
+        {
+          "line": 251,
+          "code": "    env_features = [",
+          "flagged": true
+        },
+        {
+          "line": 252,
+          "code": "        \"temperature_avg\",",
+          "flagged": true
+        },
+        {
+          "line": 253,
+          "code": "        \"temperature_min\",",
+          "flagged": true
+        },
+        {
+          "line": 254,
+          "code": "        \"temperature_max\",",
+          "flagged": true
+        },
+        {
+          "line": 255,
+          "code": "        \"humidity_avg\",",
+          "flagged": true
+        },
+        {
+          "line": 256,
+          "code": "        \"precipitation\",",
+          "flagged": true
+        },
+        {
+          "line": 257,
+          "code": "        \"uv_index\",",
+          "flagged": true
+        },
+        {
+          "line": 258,
+          "code": "    ]",
+          "flagged": true
+        },
+        {
+          "line": 259,
+          "code": "    for ef in env_features:",
+          "flagged": false
+        },
+        {
+          "line": 260,
+          "code": "        if ef in merged.columns:",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Covariates from the same period as the target are model inputs.",
+      "why": "Same-week weather or surveillance values are not known when a forecast for that week is made. The model looks better than any real forecast.",
+      "how": [
+        "Lag every covariate by at least the forecast horizon (shift(h)), or",
+        "shift the target forward (target = cases.shift(-h)) so all inputs precede it, or",
+        "use covariate forecasts available at the origin."
+      ],
+      "example_before": "features = [\"temp_avg\", \"rainfall\", \"cases_lag1\"]\ny = df[\"cases\"]",
+      "example_after": "h = 4\nfor c in [\"temp_avg\", \"rainfall\"]:\n    df[f\"{c}_lag{h}\"] = df[c].shift(h)\nfeatures = [f\"temp_avg_lag{h}\", f\"rainfall_lag{h}\", \"cases_lag1\"]"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC14/repo/src/data/preprocess.py",
+      "line": 273,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "merged.groupby(\"Country/Region\")[\"population\"].ffill().bfill().fillna(1e6)",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 274,
+      "segment": [
+        {
+          "line": 270,
+          "code": "    )",
+          "flagged": false
+        },
+        {
+          "line": 271,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 272,
+          "code": "    merged[\"population\"] = (",
+          "flagged": true
+        },
+        {
+          "line": 273,
+          "code": "        merged.groupby(\"Country/Region\")[\"population\"].ffill().bfill().fillna(1e6)",
+          "flagged": true
+        },
+        {
+          "line": 274,
+          "code": "    )",
+          "flagged": true
+        },
+        {
+          "line": 275,
+          "code": "    merged[\"human_development_index\"] = (",
+          "flagged": false
+        },
+        {
+          "line": 276,
+          "code": "        merged.groupby(\"Country/Region\")[\"human_development_index\"]",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC14/repo/src/data/preprocess.py",
+      "line": 276,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "merged.groupby(\"Country/Region\")[\"human_development_index\"]",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 280,
+      "segment": [
+        {
+          "line": 273,
+          "code": "        merged.groupby(\"Country/Region\")[\"population\"].ffill().bfill().fillna(1e6)",
+          "flagged": false
+        },
+        {
+          "line": 274,
+          "code": "    )",
+          "flagged": false
+        },
+        {
+          "line": 275,
+          "code": "    merged[\"human_development_index\"] = (",
+          "flagged": true
+        },
+        {
+          "line": 276,
+          "code": "        merged.groupby(\"Country/Region\")[\"human_development_index\"]",
+          "flagged": true
+        },
+        {
+          "line": 277,
+          "code": "        .ffill()",
+          "flagged": true
+        },
+        {
+          "line": 278,
+          "code": "        .bfill()",
+          "flagged": true
+        },
+        {
+          "line": 279,
+          "code": "        .fillna(merged[\"human_development_index\"].mean())",
+          "flagged": true
+        },
+        {
+          "line": 280,
+          "code": "    )",
+          "flagged": true
+        },
+        {
+          "line": 281,
+          "code": "    merged[\"hospital_beds_per_thousand\"] = (",
+          "flagged": false
+        },
+        {
+          "line": 282,
+          "code": "        merged.groupby(\"Country/Region\")[\"hospital_beds_per_thousand\"]",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC14/repo/src/data/preprocess.py",
+      "line": 282,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "merged.groupby(\"Country/Region\")[\"hospital_beds_per_thousand\"]",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 286,
+      "segment": [
+        {
+          "line": 279,
+          "code": "        .fillna(merged[\"human_development_index\"].mean())",
+          "flagged": false
+        },
+        {
+          "line": 280,
+          "code": "    )",
+          "flagged": false
+        },
+        {
+          "line": 281,
+          "code": "    merged[\"hospital_beds_per_thousand\"] = (",
+          "flagged": true
+        },
+        {
+          "line": 282,
+          "code": "        merged.groupby(\"Country/Region\")[\"hospital_beds_per_thousand\"]",
+          "flagged": true
+        },
+        {
+          "line": 283,
+          "code": "        .ffill()",
+          "flagged": true
+        },
+        {
+          "line": 284,
+          "code": "        .bfill()",
+          "flagged": true
+        },
+        {
+          "line": 285,
+          "code": "        .fillna(merged[\"hospital_beds_per_thousand\"].mean())",
+          "flagged": true
+        },
+        {
+          "line": 286,
+          "code": "    )",
+          "flagged": true
+        },
+        {
+          "line": 287,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 288,
+          "code": "    # Multi-scale smoothing - use both 7-day (short-term) and 30-day (long-term periodic patterns)",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    }
+  ],
+  "errors": []
+}

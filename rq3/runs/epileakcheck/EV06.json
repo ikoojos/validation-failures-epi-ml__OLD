@@ -1,0 +1,9 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC10/repo/Approach 3 (Neural-SEIR-PINN)",
+  "files_scanned": 3,
+  "summary": {},
+  "findings": [],
+  "errors": []
+}

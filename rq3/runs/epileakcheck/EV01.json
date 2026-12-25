@@ -1,0 +1,221 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC05/repo",
+  "files_scanned": 22,
+  "summary": {
+    "CL-07": 3,
+    "CL-09": 1
+  },
+  "findings": [
+    {
+      "rule": "CL-09",
+      "name": "Best model chosen on the test set",
+      "file": "SC05/repo/scripts/run_rolling_forecast.py",
+      "line": 386,
+      "confidence": "medium",
+      "message": "The best model is picked with sorted() on an error metric, and the only scores this module computes are on the test/hold-out split; the winner's score is then an optimistic estimate.",
+      "snippet": "sorted_models = sorted(metrics_dict.items(), key=lambda x: x[1]['rmse'])",
+      "pattern": "select-by-test-metric",
+      "kn_type": "L1.1",
+      "fix": "Select models, epochs, orders and features on a validation split or inner CV; touch the test set once.",
+      "end_line": 386,
+      "segment": [
+        {
+          "line": 384,
+          "code": "    ",
+          "flagged": false
+        },
+        {
+          "line": 385,
+          "code": "    # \u6309RMSE\u6392\u5e8f",
+          "flagged": false
+        },
+        {
+          "line": 386,
+          "code": "    sorted_models = sorted(metrics_dict.items(), key=lambda x: x[1]['rmse'])",
+          "flagged": true
+        },
+        {
+          "line": 387,
+          "code": "    ",
+          "flagged": false
+        },
+        {
+          "line": 388,
+          "code": "    for model_name, m in sorted_models:",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "The best model is picked by an error metric, and the only scores computed are on the test or hold-out split.",
+      "why": "Choosing the best of several models on the test set and reporting its test score overstates performance (selection bias).",
+      "how": [
+        "Rank models on a validation split or inner time-series CV.",
+        "Report the chosen model's score on the untouched test set."
+      ],
+      "example_before": "scores[name] = mean_absolute_error(y_test, m.predict(X_test))\nbest = min(scores, key=scores.get)",
+      "example_after": "val_scores[name] = mean_absolute_error(y_val, m.predict(X_val))\nbest = min(val_scores, key=val_scores.get)\ntest_mae = mean_absolute_error(y_test, models[best].predict(X_test))"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC05/repo/scripts/two_stage_model.py",
+      "line": 91,
+      "confidence": "medium",
+      "message": "Normalisation statistic mean() is computed on 'y_baseline', which is not restricted to training rows.",
+      "snippet": "y_scaled = (y_baseline - np.mean(y_baseline)) / (np.std(y_baseline) + 1e-8)",
+      "pattern": "normalisation-stat-full",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 91,
+      "segment": [
+        {
+          "line": 89,
+          "code": "        ",
+          "flagged": false
+        },
+        {
+          "line": 90,
+          "code": "        # \u6807\u51c6\u5316",
+          "flagged": false
+        },
+        {
+          "line": 91,
+          "code": "        y_scaled = (y_baseline - np.mean(y_baseline)) / (np.std(y_baseline) + 1e-8)",
+          "flagged": true
+        },
+        {
+          "line": 92,
+          "code": "        ",
+          "flagged": false
+        },
+        {
+          "line": 93,
+          "code": "        # \u51c6\u5907\u5e8f\u5217",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 183,
+          "label": "data are split into training and evaluation parts here",
+          "code": "residuals_train = residuals[-use_recent:]"
+        }
+      ],
+      "what": "A normalisation statistic is computed over the whole array, not just training rows.",
+      "why": "Min/max or mean/std include the evaluation period, so test values are guaranteed to fall in the training range and extrapolation is hidden.",
+      "how": [
+        "Compute the statistic on training rows only.",
+        "Apply the same statistic to the rest."
+      ],
+      "example_before": "max_, min_ = np.max(data, axis=1), np.min(data, axis=1)\nnorm = (data - min_) / (max_ - min_)",
+      "example_after": "tr = data[:, :n_train]\nmax_, min_ = tr.max(axis=1, keepdims=True), tr.min(axis=1, keepdims=True)\nnorm = (data - min_) / (max_ - min_)"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC05/repo/scripts/two_stage_model.py",
+      "line": 148,
+      "confidence": "medium",
+      "message": "Normalisation statistic mean() is computed on 'y_recent', which is not restricted to training rows.",
+      "snippet": "y_scaled = (y_recent - np.mean(y_recent)) / (np.std(y_recent) + 1e-8)",
+      "pattern": "normalisation-stat-full",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 148,
+      "segment": [
+        {
+          "line": 146,
+          "code": "        ",
+          "flagged": false
+        },
+        {
+          "line": 147,
+          "code": "        # \u4f7f\u7528Stage1\u7684scaler",
+          "flagged": false
+        },
+        {
+          "line": 148,
+          "code": "        y_scaled = (y_recent - np.mean(y_recent)) / (np.std(y_recent) + 1e-8)",
+          "flagged": true
+        },
+        {
+          "line": 149,
+          "code": "        ",
+          "flagged": false
+        },
+        {
+          "line": 150,
+          "code": "        X = torch.tensor(y_scaled[-self.lookback:], dtype=torch.float32).unsqueeze(0).unsqueeze(-1)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 183,
+          "label": "data are split into training and evaluation parts here",
+          "code": "residuals_train = residuals[-use_recent:]"
+        }
+      ],
+      "what": "A normalisation statistic is computed over the whole array, not just training rows.",
+      "why": "Min/max or mean/std include the evaluation period, so test values are guaranteed to fall in the training range and extrapolation is hidden.",
+      "how": [
+        "Compute the statistic on training rows only.",
+        "Apply the same statistic to the rest."
+      ],
+      "example_before": "max_, min_ = np.max(data, axis=1), np.min(data, axis=1)\nnorm = (data - min_) / (max_ - min_)",
+      "example_after": "tr = data[:, :n_train]\nmax_, min_ = tr.max(axis=1, keepdims=True), tr.min(axis=1, keepdims=True)\nnorm = (data - min_) / (max_ - min_)"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC05/repo/src/data/preprocessor.py",
+      "line": 474,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "merged_df[feature_name] = merged_df[feature_name].interpolate(method='linear').fillna(method='bfill').fillna(method='ffill').fillna(0)",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 474,
+      "segment": [
+        {
+          "line": 472,
+          "code": "            # \u5bf9\u4e8e\u6708\u5ea6\u6570\u636e\u5408\u5e76\u540e\uff0c\u540c\u4e00\u6708\u7684\u6bcf\u5468\u4f1a\u6709\u76f8\u540c\u7684\u503c\uff0c\u8fd9\u662f\u9884\u671f\u7684",
+          "flagged": false
+        },
+        {
+          "line": 473,
+          "code": "            # \u5bf9\u4e8e\u5468\u5ea6\u6570\u636e\uff0c\u5982\u679c\u67d0\u4e9b\u5468\u7f3a\u5931\uff0cinterpolate\u4f1a\u586b\u8865",
+          "flagged": false
+        },
+        {
+          "line": 474,
+          "code": "            merged_df[feature_name] = merged_df[feature_name].interpolate(method='linear').fillna(method='bfill').fillna(method='ffill').fillna(0)",
+          "flagged": true
+        },
+        {
+          "line": 475,
+          "code": "            ",
+          "flagged": false
+        },
+        {
+          "line": 476,
+          "code": "            # \u751f\u6210\u6ede\u540e\u7279\u5f81",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    }
+  ],
+  "errors": []
+}

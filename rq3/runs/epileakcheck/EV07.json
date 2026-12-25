@@ -1,0 +1,9 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC11/repo/model/LSTM.py",
+  "files_scanned": 1,
+  "summary": {},
+  "findings": [],
+  "errors": []
+}

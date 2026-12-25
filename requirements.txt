@@ -1,0 +1,10 @@
+# Versions used for the reported runs (Python 3.13). Newer versions should give the same
+# conclusions; model scores may differ in the third decimal.
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+openpyxl
+matplotlib

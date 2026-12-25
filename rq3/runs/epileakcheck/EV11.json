@@ -1,0 +1,417 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC23/code",
+  "files_scanned": 23,
+  "summary": {
+    "CL-07": 6,
+    "CL-09": 1
+  },
+  "findings": [
+    {
+      "rule": "CL-09",
+      "name": "Best model chosen on the test set",
+      "file": "SC23/code/code/Trainer_Hurdle.py",
+      "line": 93,
+      "confidence": "medium",
+      "message": "auto_arima selects the model order on the full series, test period included.",
+      "snippet": "model = pm.auto_arima(seq)",
+      "pattern": "order-search-full-series",
+      "kn_type": "L1.1",
+      "fix": "Select models, epochs, orders and features on a validation split or inner CV; touch the test set once.",
+      "end_line": 93,
+      "segment": [
+        {
+          "line": 91,
+          "code": "def _arima(seq, pred_len, bt, i):",
+          "flagged": false
+        },
+        {
+          "line": 92,
+          "code": "    seq = seq.cpu().numpy()",
+          "flagged": false
+        },
+        {
+          "line": 93,
+          "code": "    model = pm.auto_arima(seq)",
+          "flagged": true
+        },
+        {
+          "line": 94,
+          "code": "    forecasts = model.predict(pred_len)",
+          "flagged": false
+        },
+        {
+          "line": 95,
+          "code": "    return forecasts, bt, i",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 136,
+          "label": "data are split into training and evaluation parts here",
+          "code": "("
+        }
+      ],
+      "what": "The model order (e.g. ARIMA p,d,q) is chosen on the full series, test period included.",
+      "why": "Information criteria and stationarity tests computed over the full series reflect the test period, so the chosen order is tuned to it.",
+      "how": [
+        "Select the order on the training part only (auto_arima(train) or AIC on train).",
+        "Refit at each origin in walk-forward evaluation."
+      ],
+      "example_before": "order = auto_arima(series).order",
+      "example_after": "order = auto_arima(series[:train_end]).order"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/data_utils.py",
+      "line": 583,
+      "confidence": "medium",
+      "message": "Normalisation statistic min() is computed on 'similarity_matrix', which is not restricted to training rows.",
+      "snippet": "min_val = similarity_matrix.min()",
+      "pattern": "normalisation-stat-full",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 583,
+      "segment": [
+        {
+          "line": 581,
+          "code": "                                            embeddings.unsqueeze(0),",
+          "flagged": false
+        },
+        {
+          "line": 582,
+          "code": "                                            dim=2)",
+          "flagged": false
+        },
+        {
+          "line": 583,
+          "code": "    min_val = similarity_matrix.min()",
+          "flagged": true
+        },
+        {
+          "line": 584,
+          "code": "    max_val = similarity_matrix.max()",
+          "flagged": false
+        },
+        {
+          "line": 585,
+          "code": "    normalized_similarity_matrix = (similarity_matrix - min_val) / (max_val -",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 290,
+          "label": "data are split into training and evaluation parts here",
+          "code": "train_loader = build_loader(config, train_dataset, SELECT_BATCHSIZE,"
+        }
+      ],
+      "what": "A normalisation statistic is computed over the whole array, not just training rows.",
+      "why": "Min/max or mean/std include the evaluation period, so test values are guaranteed to fall in the training range and extrapolation is hidden.",
+      "how": [
+        "Compute the statistic on training rows only.",
+        "Apply the same statistic to the rest."
+      ],
+      "example_before": "max_, min_ = np.max(data, axis=1), np.min(data, axis=1)\nnorm = (data - min_) / (max_ - min_)",
+      "example_after": "tr = data[:, :n_train]\nmax_, min_ = tr.max(axis=1, keepdims=True), tr.min(axis=1, keepdims=True)\nnorm = (data - min_) / (max_ - min_)"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/data_utils.py",
+      "line": 584,
+      "confidence": "medium",
+      "message": "Normalisation statistic max() is computed on 'similarity_matrix', which is not restricted to training rows.",
+      "snippet": "max_val = similarity_matrix.max()",
+      "pattern": "normalisation-stat-full",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 584,
+      "segment": [
+        {
+          "line": 582,
+          "code": "                                            dim=2)",
+          "flagged": false
+        },
+        {
+          "line": 583,
+          "code": "    min_val = similarity_matrix.min()",
+          "flagged": false
+        },
+        {
+          "line": 584,
+          "code": "    max_val = similarity_matrix.max()",
+          "flagged": true
+        },
+        {
+          "line": 585,
+          "code": "    normalized_similarity_matrix = (similarity_matrix - min_val) / (max_val -",
+          "flagged": false
+        },
+        {
+          "line": 586,
+          "code": "                                                                    min_val)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 290,
+          "label": "data are split into training and evaluation parts here",
+          "code": "train_loader = build_loader(config, train_dataset, SELECT_BATCHSIZE,"
+        }
+      ],
+      "what": "A normalisation statistic is computed over the whole array, not just training rows.",
+      "why": "Min/max or mean/std include the evaluation period, so test values are guaranteed to fall in the training range and extrapolation is hidden.",
+      "how": [
+        "Compute the statistic on training rows only.",
+        "Apply the same statistic to the rest."
+      ],
+      "example_before": "max_, min_ = np.max(data, axis=1), np.min(data, axis=1)\nnorm = (data - min_) / (max_ - min_)",
+      "example_after": "tr = data[:, :n_train]\nmax_, min_ = tr.max(axis=1, keepdims=True), tr.min(axis=1, keepdims=True)\nnorm = (data - min_) / (max_ - min_)"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/data_utils.py",
+      "line": 960,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "df2 = df2.bfill()",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 960,
+      "segment": [
+        {
+          "line": 958,
+          "code": "            pass",
+          "flagged": false
+        },
+        {
+          "line": 959,
+          "code": "    df2 = pd.concat([df0, df1], axis=0)",
+          "flagged": false
+        },
+        {
+          "line": 960,
+          "code": "    df2 = df2.bfill()",
+          "flagged": true
+        },
+        {
+          "line": 961,
+          "code": "    return df2",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 290,
+          "label": "data are split into training and evaluation parts here",
+          "code": "train_loader = build_loader(config, train_dataset, SELECT_BATCHSIZE,"
+        }
+      ],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/mk_loader.py",
+      "line": 209,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "df[\"new_confirmed\"] = (df[\"new_confirmed\"].interpolate(",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 210,
+      "segment": [
+        {
+          "line": 207,
+          "code": "            df[\"new_confirmed\"] = df[\"new_confirmed\"].mask(",
+          "flagged": false
+        },
+        {
+          "line": 208,
+          "code": "                df[\"new_confirmed\"] == 0.0, np.nan)",
+          "flagged": false
+        },
+        {
+          "line": 209,
+          "code": "            df[\"new_confirmed\"] = (df[\"new_confirmed\"].interpolate(",
+          "flagged": true
+        },
+        {
+          "line": 210,
+          "code": "                method=\"cubic\").fillna(method=\"bfill\").fillna(method=\"ffill\"))",
+          "flagged": true
+        },
+        {
+          "line": 211,
+          "code": "            df[\"new_confirmed\"] = (df[\"new_confirmed\"].fillna(",
+          "flagged": false
+        },
+        {
+          "line": 212,
+          "code": "                method=\"ffill\").fillna(method=\"bfill\").fillna(0).astype(float))",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 45,
+          "label": "data are split into training and evaluation parts here",
+          "code": "("
+        }
+      ],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/mk_loader.py",
+      "line": 211,
+      "confidence": "low",
+      "message": "Backward fill copies later values into earlier rows; before the split it moves evaluation-period values into training rows.",
+      "snippet": "df[\"new_confirmed\"] = (df[\"new_confirmed\"].fillna(",
+      "pattern": "backward-fill",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 212,
+      "segment": [
+        {
+          "line": 209,
+          "code": "            df[\"new_confirmed\"] = (df[\"new_confirmed\"].interpolate(",
+          "flagged": false
+        },
+        {
+          "line": 210,
+          "code": "                method=\"cubic\").fillna(method=\"bfill\").fillna(method=\"ffill\"))",
+          "flagged": false
+        },
+        {
+          "line": 211,
+          "code": "            df[\"new_confirmed\"] = (df[\"new_confirmed\"].fillna(",
+          "flagged": true
+        },
+        {
+          "line": 212,
+          "code": "                method=\"ffill\").fillna(method=\"bfill\").fillna(0).astype(float))",
+          "flagged": true
+        },
+        {
+          "line": 213,
+          "code": "            df[\"new_confirmed\"] = df[\"new_confirmed\"].abs()",
+          "flagged": false
+        },
+        {
+          "line": 214,
+          "code": "            constant = df[\"new_confirmed\"].min()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 45,
+          "label": "data are split into training and evaluation parts here",
+          "code": "("
+        }
+      ],
+      "what": "Backward fill copies later values into earlier rows.",
+      "why": "Before the split it moves evaluation-period values into training rows. Within a series it always uses the future.",
+      "how": [
+        "Use forward fill (past values) or a training-period statistic.",
+        "If leading gaps need values, fill them from training data only."
+      ],
+      "example_before": "df = df.ffill().bfill()",
+      "example_after": "df = df.ffill()            # past values only; leave or drop leading gaps"
+    },
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC23/code/code/mk_loader.py",
+      "line": 275,
+      "confidence": "high",
+      "message": "scaler_standard.fit_transform() is fitted on test data (df.loc[:test_boundary, [f'{col}' for col in cols_numerical_t).",
+      "snippet": "]] = scaler_standard.fit_transform(",
+      "pattern": "fit-on-test",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 277,
+      "segment": [
+        {
+          "line": 271,
+          "code": "            if config[\"scaler_name\"] == \"\":",
+          "flagged": false
+        },
+        {
+          "line": 272,
+          "code": "                scaler_standard = StandardScaler()",
+          "flagged": false
+        },
+        {
+          "line": 273,
+          "code": "                df.loc[:test_boundary, [",
+          "flagged": true
+        },
+        {
+          "line": 274,
+          "code": "                    f\"{col}\" for col in cols_numerical_to_process",
+          "flagged": true
+        },
+        {
+          "line": 275,
+          "code": "                ]] = scaler_standard.fit_transform(",
+          "flagged": true
+        },
+        {
+          "line": 276,
+          "code": "                    df.loc[:test_boundary,",
+          "flagged": true
+        },
+        {
+          "line": 277,
+          "code": "                           [f\"{col}\" for col in cols_numerical_to_process]])",
+          "flagged": true
+        },
+        {
+          "line": 278,
+          "code": "                df.loc[test_boundary:,",
+          "flagged": false
+        },
+        {
+          "line": 279,
+          "code": "                       [f\"{col}\" for col in cols_numerical_to_process",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "A scaler, imputer or encoder is fitted on test data.",
+      "why": "The test set's statistics shape the inputs the model is evaluated on, and the test rows are scaled differently from training rows.",
+      "how": [
+        "Fit on training data only: scaler.fit(X_train).",
+        "Apply to test with transform(X_test), never fit_transform."
+      ],
+      "example_before": "X_test_s = scaler.fit_transform(X_test)",
+      "example_after": "scaler.fit(X_train)\nX_test_s = scaler.transform(X_test)"
+    }
+  ],
+  "errors": []
+}

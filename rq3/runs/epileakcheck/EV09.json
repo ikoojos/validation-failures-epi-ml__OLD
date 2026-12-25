@@ -1,0 +1,672 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC15/repo",
+  "files_scanned": 1,
+  "summary": {
+    "FM1": 12
+  },
+  "findings": [
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 171,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 171,
+      "segment": [
+        {
+          "line": 169,
+          "code": "        for repeat in n_repeats:        ",
+          "flagged": false
+        },
+        {
+          "line": 170,
+          "code": "            for neigh in n_neighbors:    ",
+          "flagged": false
+        },
+        {
+          "line": 171,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 172,
+          "code": "                knn = KNeighborsClassifier(n_neighbors = neigh).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 173,
+          "code": "                media_knn = cross_val_score(knn, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 173,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_knn = cross_val_score(knn, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 173,
+      "segment": [
+        {
+          "line": 171,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 172,
+          "code": "                knn = KNeighborsClassifier(n_neighbors = neigh).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 173,
+          "code": "                media_knn = cross_val_score(knn, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 174,
+          "code": "                array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 175,
+          "code": "                array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 197,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 197,
+      "segment": [
+        {
+          "line": 195,
+          "code": "        for repeat in n_repeats:        ",
+          "flagged": false
+        },
+        {
+          "line": 196,
+          "code": "            for iteracao in max_iter: ",
+          "flagged": false
+        },
+        {
+          "line": 197,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 198,
+          "code": "                clf = MLPClassifier(max_iter = iteracao).fit(x, y)",
+          "flagged": false
+        },
+        {
+          "line": 199,
+          "code": "                media_clf = cross_val_score(clf, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 199,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_clf = cross_val_score(clf, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 199,
+      "segment": [
+        {
+          "line": 197,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 198,
+          "code": "                clf = MLPClassifier(max_iter = iteracao).fit(x, y)",
+          "flagged": false
+        },
+        {
+          "line": 199,
+          "code": "                media_clf = cross_val_score(clf, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 200,
+          "code": "                array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 201,
+          "code": "                array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 220,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 220,
+      "segment": [
+        {
+          "line": 218,
+          "code": "    for split in n_splits:",
+          "flagged": false
+        },
+        {
+          "line": 219,
+          "code": "        for repeat in n_repeats: ",
+          "flagged": false
+        },
+        {
+          "line": 220,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 221,
+          "code": "            svc = make_pipeline(StandardScaler(), SVC(gamma='auto')).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 222,
+          "code": "            media_svc = cross_val_score(svc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 222,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_svc = cross_val_score(svc, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 222,
+      "segment": [
+        {
+          "line": 220,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 221,
+          "code": "            svc = make_pipeline(StandardScaler(), SVC(gamma='auto')).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 222,
+          "code": "            media_svc = cross_val_score(svc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 223,
+          "code": "            array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 224,
+          "code": "            array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 241,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 241,
+      "segment": [
+        {
+          "line": 239,
+          "code": "    for split in n_splits:",
+          "flagged": false
+        },
+        {
+          "line": 240,
+          "code": "        for repeat in n_repeats: ",
+          "flagged": false
+        },
+        {
+          "line": 241,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 242,
+          "code": "            Lsvc = make_pipeline(StandardScaler(),LinearSVC(random_state=0, tol=1e-5)).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 243,
+          "code": "            media_Lsvc = cross_val_score(Lsvc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 243,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_Lsvc = cross_val_score(Lsvc, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 243,
+      "segment": [
+        {
+          "line": 241,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 242,
+          "code": "            Lsvc = make_pipeline(StandardScaler(),LinearSVC(random_state=0, tol=1e-5)).fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 243,
+          "code": "            media_Lsvc = cross_val_score(Lsvc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 244,
+          "code": "            array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 245,
+          "code": "            array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 265,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 265,
+      "segment": [
+        {
+          "line": 263,
+          "code": "        for repeat in n_repeats:        ",
+          "flagged": false
+        },
+        {
+          "line": 264,
+          "code": "            for iteracao in max_iter: ",
+          "flagged": false
+        },
+        {
+          "line": 265,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 266,
+          "code": "                sgdc = make_pipeline(StandardScaler(),SGDClassifier(max_iter=iteracao, tol=1e-3))",
+          "flagged": false
+        },
+        {
+          "line": 267,
+          "code": "                media_sgdc = cross_val_score(sgdc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 267,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_sgdc = cross_val_score(sgdc, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 267,
+      "segment": [
+        {
+          "line": 265,
+          "code": "                kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 266,
+          "code": "                sgdc = make_pipeline(StandardScaler(),SGDClassifier(max_iter=iteracao, tol=1e-3))",
+          "flagged": false
+        },
+        {
+          "line": 267,
+          "code": "                media_sgdc = cross_val_score(sgdc, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 268,
+          "code": "                array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 269,
+          "code": "                array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 288,
+      "confidence": "medium",
+      "message": "RepeatedKFold on time-indexed data: folds are not ordered in time, so most folds train on periods that come after the fold being predicted (even with shuffle=False, earlier folds are predicted from later ones).",
+      "snippet": "kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+      "pattern": "non-temporal-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 288,
+      "segment": [
+        {
+          "line": 286,
+          "code": "    for split in n_splits:",
+          "flagged": false
+        },
+        {
+          "line": 287,
+          "code": "        for repeat in n_repeats: ",
+          "flagged": false
+        },
+        {
+          "line": 288,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": true
+        },
+        {
+          "line": 289,
+          "code": "            nb = GaussianNB().fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 290,
+          "code": "            media_nb = cross_val_score(nb, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "K-fold style cross-validation is used on time-indexed data.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "kf = KFold(n_splits=5, shuffle=False)",
+      "example_after": "kf = TimeSeriesSplit(n_splits=5)"
+    },
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC15/repo/main.py",
+      "line": 290,
+      "confidence": "medium",
+      "message": "cross_val_score(cv=kfold) uses k-fold splits that ignore time order.",
+      "snippet": "media_nb = cross_val_score(nb, x, y, scoring='accuracy', cv=kfold).mean()",
+      "pattern": "integer-cv",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 290,
+      "segment": [
+        {
+          "line": 288,
+          "code": "            kfold = RepeatedKFold(n_splits=split, n_repeats=repeat)",
+          "flagged": false
+        },
+        {
+          "line": 289,
+          "code": "            nb = GaussianNB().fit(x,y)",
+          "flagged": false
+        },
+        {
+          "line": 290,
+          "code": "            media_nb = cross_val_score(nb, x, y, scoring='accuracy', cv=kfold).mean()",
+          "flagged": true
+        },
+        {
+          "line": 291,
+          "code": "            array_splits.append(split)",
+          "flagged": false
+        },
+        {
+          "line": 292,
+          "code": "            array_repeats.append(repeat)",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 22,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "df = df.sort_values(by=coluna)"
+        }
+      ],
+      "what": "cv=<integer> requests k-fold splits that ignore time order.",
+      "why": "Folds are not ordered in time, so most folds are predicted by a model trained on later periods. This holds even with shuffle=False.",
+      "how": [
+        "Replace the splitter with TimeSeriesSplit (or a walk-forward loop).",
+        "If the folds feed a stacking meta-learner, build its out-of-fold predictions with TimeSeriesSplit too."
+      ],
+      "example_before": "search = GridSearchCV(model, grid, cv=5)",
+      "example_after": "search = GridSearchCV(model, grid, cv=TimeSeriesSplit(n_splits=5))"
+    }
+  ],
+  "errors": []
+}

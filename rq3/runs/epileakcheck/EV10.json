@@ -1,0 +1,68 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC16/repo",
+  "files_scanned": 3,
+  "summary": {
+    "CL-07": 1
+  },
+  "findings": [
+    {
+      "rule": "CL-07",
+      "name": "Preprocessing statistics from evaluation data",
+      "file": "SC16/repo/lstm forecasting.py",
+      "line": 13,
+      "confidence": "medium",
+      "message": "scaler.fit_transform() is fitted on dataset before the data is split (first split at line 16), so its statistics include the evaluation period.",
+      "snippet": "dataset = scaler.fit_transform(dataset)",
+      "pattern": "fit-before-split",
+      "kn_type": "L1.2",
+      "fix": "Fit scalers, imputers and normalisation statistics on training rows only, then apply them to validation and test rows.",
+      "end_line": 13,
+      "segment": [
+        {
+          "line": 11,
+          "code": "# normalize the dataset",
+          "flagged": false
+        },
+        {
+          "line": 12,
+          "code": "scaler = MinMaxScaler(feature_range=(0, 1))",
+          "flagged": false
+        },
+        {
+          "line": 13,
+          "code": "dataset = scaler.fit_transform(dataset)",
+          "flagged": true
+        },
+        {
+          "line": 14,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 15,
+          "code": "# split into train and test sets",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 16,
+          "label": "data are split into training and evaluation parts here",
+          "code": "train_size = int(len(dataset) * 0.6)"
+        }
+      ],
+      "what": "A scaler, imputer or encoder is fitted on the full data before the train/test split.",
+      "why": "Its statistics (mean, min, max, imputed values) include the evaluation period, so information from the test period reaches training inputs.",
+      "how": [
+        "Split first.",
+        "Fit on the training part only, then transform validation and test.",
+        "In walk-forward loops, refit at every origin."
+      ],
+      "example_before": "data = scaler.fit_transform(df)\ntrain, test = data[:n], data[n:]",
+      "example_after": "train, test = df[:n], df[n:]\nscaler.fit(train)\ntrain_s, test_s = scaler.transform(train), scaler.transform(test)"
+    }
+  ],
+  "errors": []
+}

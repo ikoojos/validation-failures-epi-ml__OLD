@@ -1,0 +1,9 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC25/repo",
+  "files_scanned": 6,
+  "summary": {},
+  "findings": [],
+  "errors": []
+}

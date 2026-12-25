@@ -1,0 +1,104 @@
+{
+ "2016": {
+  "records": 281464,
+  "classi_fin": {
+   "1 ": 141766,
+   "8 ": 70844,
+   "2 ": 62198,
+   "  ": 6656
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 1234
+ },
+ "2017": {
+  "records": 32684,
+  "classi_fin": {
+   "2 ": 14520,
+   "1 ": 9578,
+   "8 ": 7575,
+   "  ": 1011
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 299
+ },
+ "2018": {
+  "records": 20584,
+  "classi_fin": {
+   "2 ": 12136,
+   "1 ": 4399,
+   "8 ": 3317,
+   "  ": 732
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 186
+ },
+ "2019": {
+  "records": 30500,
+  "classi_fin": {
+   "2 ": 20179,
+   "8 ": 5111,
+   "1 ": 4307,
+   "  ": 903
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 0
+ },
+ "2020": {
+  "records": 20768,
+  "classi_fin": {
+   "2 ": 12510,
+   "8 ": 4099,
+   "1 ": 3425,
+   "  ": 695,
+   "0 ": 39
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 61
+ },
+ "2021": {
+  "records": 19742,
+  "classi_fin": {
+   "2 ": 13547,
+   "1 ": 4457,
+   "8 ": 1405,
+   "  ": 307,
+   "0 ": 26
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 1
+ },
+ "2022": {
+  "records": 35804,
+  "classi_fin": {
+   "2 ": 27502,
+   "8 ": 4190,
+   "1 ": 3536,
+   "  ": 576
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 1
+ },
+ "2023": {
+  "records": 36003,
+  "classi_fin": {
+   "2 ": 29392,
+   "1 ": 4036,
+   "8 ": 2070,
+   "  ": 356,
+   "0 ": 149
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 1
+ },
+ "2024": {
+  "records": 43312,
+  "classi_fin": {
+   "2 ": 38198,
+   "8 ": 2509,
+   "1 ": 2068,
+   "  ": 537
+  },
+  "dropped_missing": 0,
+  "dropped_lag_out_of_range": 0
+ }
+}

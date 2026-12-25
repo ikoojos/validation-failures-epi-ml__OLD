@@ -1,0 +1,218 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC07/repo",
+  "files_scanned": 60,
+  "summary": {
+    "CL-11": 3,
+    "FM1": 1
+  },
+  "findings": [
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC07/repo/evaluation/figures_paper.py",
+      "line": 94,
+      "confidence": "medium",
+      "message": "'order' is put in reverse time order before positional slicing; the first part (training) is then the most recent data and the test set lies in the past.",
+      "snippet": "order = np.argsort(weights)[::-1]",
+      "pattern": "reversed-before-positional-split",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 94,
+      "segment": [
+        {
+          "line": 92,
+          "code": "    grav = W[fi]",
+          "flagged": false
+        },
+        {
+          "line": 93,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 94,
+          "code": "    order = np.argsort(weights)[::-1]",
+          "flagged": true
+        },
+        {
+          "line": 95,
+          "code": "    order = [j for j in order if locs[j] != focal_loc and locs[j] in GEO][:top_k]",
+          "flagged": false
+        },
+        {
+          "line": 96,
+          "code": "",
+          "flagged": false
+        }
+      ],
+      "related": [
+        {
+          "line": 149,
+          "label": "rows are time-indexed here (dates, lags or time order)",
+          "code": "truth = store.get_vintage(signal, loc, \"2100-01-01\", source=source) \\"
+        }
+      ],
+      "what": "The series is put in reverse time order before it is split by position.",
+      "why": "The first part, used for training, is the most recent data, and the test set lies in the past. The model is evaluated on hindcasting, not forecasting.",
+      "how": [
+        "Keep the data in ascending date order (sort_values('date')).",
+        "Remove the reversal ([::-1]) before splitting, or reverse back afterwards and split again."
+      ],
+      "example_before": "TRAIN_X, TRAIN_Y, TEST_X, TEST_Y = preprocessor(df[::-1], window)",
+      "example_after": "df = df.sort_values(\"date\")            # oldest first\nTRAIN_X, TRAIN_Y, TEST_X, TEST_Y = preprocessor(df, window)"
+    },
+    {
+      "rule": "CL-11",
+      "name": "Feature computed from the same-period target",
+      "file": "SC07/repo/evaluation/phase_gate.py",
+      "line": 68,
+      "confidence": "low",
+      "message": "'v' applies rolling() to the target column ['value'] with no shift, so it includes the value being predicted.",
+      "snippet": "v = g[\"value\"].astype(float).rolling(smooth, min_periods=1).mean()",
+      "pattern": "unshifted-rolling-on-target",
+      "kn_type": "L2",
+      "fix": "Shift the target before any rolling, ratio or normalisation used as a feature (e.g. df[y].shift(1).rolling(k)).",
+      "end_line": 68,
+      "segment": [
+        {
+          "line": 66,
+          "code": "        return \"Rising\"",
+          "flagged": false
+        },
+        {
+          "line": 67,
+          "code": "    g = history.sort_values(\"reference_date\")",
+          "flagged": false
+        },
+        {
+          "line": 68,
+          "code": "    v = g[\"value\"].astype(float).rolling(smooth, min_periods=1).mean()",
+          "flagged": true
+        },
+        {
+          "line": 69,
+          "code": "    if len(v) < 2:",
+          "flagged": false
+        },
+        {
+          "line": 70,
+          "code": "        return \"Rising\"",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "A rolling/cumulative/difference feature is computed on the target without a shift.",
+      "why": "Each row's feature includes that row's own target value, so the label leaks into the inputs. With lag features as well, the target can be reconstructed exactly.",
+      "how": [
+        "Shift the target before rolling: df[y].shift(1).rolling(k).mean().",
+        "Or shift the result: df[y].rolling(k).mean().shift(1).",
+        "For grouped panels, shift inside the group: groupby(unit)[y].transform(lambda s: s.shift(1).rolling(k).mean())."
+      ],
+      "example_before": "df[\"rolling_mean_3\"] = df[\"cases\"].rolling(3).mean()",
+      "example_after": "df[\"rolling_mean_3\"] = df[\"cases\"].shift(1).rolling(3).mean()"
+    },
+    {
+      "rule": "CL-11",
+      "name": "Feature computed from the same-period target",
+      "file": "SC07/repo/models/baseline.py",
+      "line": 76,
+      "confidence": "low",
+      "message": "'diffs' applies diff() to the target column ['value'] with no shift, so it includes the value being predicted.",
+      "snippet": "diffs = hist[\"value\"].astype(float).diff().dropna().to_numpy()",
+      "pattern": "unshifted-rolling-on-target",
+      "kn_type": "L2",
+      "fix": "Shift the target before any rolling, ratio or normalisation used as a feature (e.g. df[y].shift(1).rolling(k)).",
+      "end_line": 76,
+      "segment": [
+        {
+          "line": 74,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 75,
+          "code": "        # 1-step sigma from recent week-over-week changes (last ~8 diffs).",
+          "flagged": false
+        },
+        {
+          "line": 76,
+          "code": "        diffs = hist[\"value\"].astype(float).diff().dropna().to_numpy()",
+          "flagged": true
+        },
+        {
+          "line": 77,
+          "code": "        recent = diffs[-8:] if len(diffs) >= 1 else np.array([0.0])",
+          "flagged": false
+        },
+        {
+          "line": 78,
+          "code": "        sigma1 = max(float(np.std(recent)) if recent.size else 0.0, self.min_sigma)",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "A rolling/cumulative/difference feature is computed on the target without a shift.",
+      "why": "Each row's feature includes that row's own target value, so the label leaks into the inputs. With lag features as well, the target can be reconstructed exactly.",
+      "how": [
+        "Shift the target before rolling: df[y].shift(1).rolling(k).mean().",
+        "Or shift the result: df[y].rolling(k).mean().shift(1).",
+        "For grouped panels, shift inside the group: groupby(unit)[y].transform(lambda s: s.shift(1).rolling(k).mean())."
+      ],
+      "example_before": "df[\"rolling_mean_3\"] = df[\"cases\"].rolling(3).mean()",
+      "example_after": "df[\"rolling_mean_3\"] = df[\"cases\"].shift(1).rolling(3).mean()"
+    },
+    {
+      "rule": "CL-11",
+      "name": "Feature computed from the same-period target",
+      "file": "SC07/repo/models/baseline.py",
+      "line": 138,
+      "confidence": "low",
+      "message": "'diffs' applies diff() to the target column ['value'] with no shift, so it includes the value being predicted.",
+      "snippet": "diffs = hist[\"value\"].astype(float).diff().dropna().to_numpy()",
+      "pattern": "unshifted-rolling-on-target",
+      "kn_type": "L2",
+      "fix": "Shift the target before any rolling, ratio or normalisation used as a feature (e.g. df[y].shift(1).rolling(k)).",
+      "end_line": 138,
+      "segment": [
+        {
+          "line": 136,
+          "code": "        values = hist[\"value\"].astype(float).to_numpy()",
+          "flagged": false
+        },
+        {
+          "line": 137,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 138,
+          "code": "        diffs = hist[\"value\"].astype(float).diff().dropna().to_numpy()",
+          "flagged": true
+        },
+        {
+          "line": 139,
+          "code": "        recent = diffs[-8:] if len(diffs) >= 1 else np.array([0.0])",
+          "flagged": false
+        },
+        {
+          "line": 140,
+          "code": "        sigma1 = max(float(np.std(recent)) if recent.size else 0.0, self.min_sigma)",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "A rolling/cumulative/difference feature is computed on the target without a shift.",
+      "why": "Each row's feature includes that row's own target value, so the label leaks into the inputs. With lag features as well, the target can be reconstructed exactly.",
+      "how": [
+        "Shift the target before rolling: df[y].shift(1).rolling(k).mean().",
+        "Or shift the result: df[y].rolling(k).mean().shift(1).",
+        "For grouped panels, shift inside the group: groupby(unit)[y].transform(lambda s: s.shift(1).rolling(k).mean())."
+      ],
+      "example_before": "df[\"rolling_mean_3\"] = df[\"cases\"].rolling(3).mean()",
+      "example_after": "df[\"rolling_mean_3\"] = df[\"cases\"].shift(1).rolling(3).mean()"
+    }
+  ],
+  "errors": []
+}

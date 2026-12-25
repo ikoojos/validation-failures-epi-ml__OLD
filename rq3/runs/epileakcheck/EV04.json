@@ -1,0 +1,61 @@
+{
+  "tool": "EpiLeakCheck",
+  "version": "0.3.2",
+  "root": "SC08/repo",
+  "files_scanned": 14,
+  "summary": {
+    "FM1": 1
+  },
+  "findings": [
+    {
+      "rule": "FM1",
+      "name": "Temporal leakage via random or non-temporal split",
+      "file": "SC08/repo/algorithm/steering/robust_ut.py",
+      "line": 301,
+      "confidence": "medium",
+      "message": "'idx' is put in reverse time order before positional slicing; the first part (training) is then the most recent data and the test set lies in the past.",
+      "snippet": "idx = np.argsort(dist)[::-1]",
+      "pattern": "reversed-before-positional-split",
+      "kn_type": "L3.1",
+      "fix": "Split by time (train on the past, test on the future): train_test_split(..., shuffle=False) on date-sorted data, TimeSeriesSplit, or rolling-origin evaluation.",
+      "end_line": 301,
+      "segment": [
+        {
+          "line": 299,
+          "code": "",
+          "flagged": false
+        },
+        {
+          "line": 300,
+          "code": "    if k_trim > 0:",
+          "flagged": false
+        },
+        {
+          "line": 301,
+          "code": "        idx = np.argsort(dist)[::-1]",
+          "flagged": true
+        },
+        {
+          "line": 302,
+          "code": "        keep[idx[:k_trim]] = False",
+          "flagged": false
+        },
+        {
+          "line": 303,
+          "code": "",
+          "flagged": false
+        }
+      ],
+      "related": [],
+      "what": "The series is put in reverse time order before it is split by position.",
+      "why": "The first part, used for training, is the most recent data, and the test set lies in the past. The model is evaluated on hindcasting, not forecasting.",
+      "how": [
+        "Keep the data in ascending date order (sort_values('date')).",
+        "Remove the reversal ([::-1]) before splitting, or reverse back afterwards and split again."
+      ],
+      "example_before": "TRAIN_X, TRAIN_Y, TEST_X, TEST_Y = preprocessor(df[::-1], window)",
+      "example_after": "df = df.sort_values(\"date\")            # oldest first\nTRAIN_X, TRAIN_Y, TEST_X, TEST_Y = preprocessor(df, window)"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the paper."
+title: "Replication package: Validation Scheme Failures in Machine Learning Pipelines: An Exploratory Study of Taxonomy, Performance Distortion, and Detectability"
+type: software
+authors:
+  - family-names: "Iko-Ojo Simon"
+    given-names: "Emmanuel"
+    affiliation: "ICMC, University of Sao Paulo, Sao Carlos, Brazil"
+  - family-names: "Emedolu"
+    given-names: "Blessing Obianuju"
+    affiliation: "Department of Computer Sciences, University of Jos, Jos, Nigeria"
+  - family-names: "Ponce de Leon Ferreira de Carvalho"
+    given-names: "Andre Carlos"
+    affiliation: "ICMC, University of Sao Paulo, Sao Carlos, Brazil"
+license: MIT
+repository-code: "https://github.com/OWNER/REPO"   # TODO: set to the repository URL
+preferred-citation:
+  type: article
+  title: "Validation Scheme Failures in Machine Learning Pipelines: An Exploratory Study of Taxonomy, Performance Distortion, and Detectability"
+  authors:
+    - family-names: "Iko-Ojo Simon"
+      given-names: "Emmanuel"
+    - family-names: "Emedolu"
+      given-names: "Blessing Obianuju"
+    - family-names: "Ponce de Leon Ferreira de Carvalho"
+      given-names: "Andre Carlos"
+  journal: "Empirical Software Engineering"
+  year: 2026
+  notes: "Stage 2 Registered Report; Stage 1 accepted at the ICSME 2026 Registered Reports track."

@@ -1,0 +1,1229 @@
+{
+ "findings": [],
+ "status": [
+  {
+   "ev": "EV01",
+   "file": "scripts/conformal.py",
+   "work": "EV01/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/evaluate_results.py",
+   "work": "EV01/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/run_rolling_forecast.py",
+   "work": "EV01/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/two_stage_model.py",
+   "work": "EV01/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/visualize_decomposition.py",
+   "work": "EV01/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/visualize_inputs.py",
+   "work": "EV01/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "scripts/visualize_trends.py",
+   "work": "EV01/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/__init__.py",
+   "work": "EV01/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/data/__init__.py",
+   "work": "EV01/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/data/preprocessor.py",
+   "work": "EV01/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/__init__.py",
+   "work": "EV01/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/attention.py",
+   "work": "EV01/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/bgru.py",
+   "work": "EV01/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/mabg.py",
+   "work": "EV01/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/multi_trend_attention.py",
+   "work": "EV01/f014.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/models/simple_models.py",
+   "work": "EV01/f015.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/pipeline.py",
+   "work": "EV01/f016.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/training/__init__.py",
+   "work": "EV01/f017.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/training/trainer.py",
+   "work": "EV01/f018.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/utils/__init__.py",
+   "work": "EV01/f019.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/utils/config.py",
+   "work": "EV01/f020.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV01",
+   "file": "src/utils/visualization.py",
+   "work": "EV01/f021.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/__init__.py",
+   "work": "EV02/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/config.py",
+   "work": "EV02/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/dataloader.py",
+   "work": "EV02/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/info.py",
+   "work": "EV02/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/main.py",
+   "work": "EV02/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/models/gin.py",
+   "work": "EV02/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/models/gsage.py",
+   "work": "EV02/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/models/hivforecast.py",
+   "work": "EV02/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/post_aly.py",
+   "work": "EV02/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/train.py",
+   "work": "EV02/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl/utils.py",
+   "work": "EV02/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/__init__.py",
+   "work": "EV02/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/config.py",
+   "work": "EV02/f012.py",
+   "status": "Failed!"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/dataloader.py",
+   "work": "EV02/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/info.py",
+   "work": "EV02/f014.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/main.py",
+   "work": "EV02/f015.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/models/gin.py",
+   "work": "EV02/f016.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/models/gsage.py",
+   "work": "EV02/f017.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/models/hivforecast.py",
+   "work": "EV02/f018.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/post_aly.py",
+   "work": "EV02/f019.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/train.py",
+   "work": "EV02/f020.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV02",
+   "file": "dl_time/utils.py",
+   "work": "EV02/f021.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/__init__.py",
+   "work": "EV03/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/assert_reproducibility.py",
+   "work": "EV03/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/backtester.py",
+   "work": "EV03/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/bootstrap.py",
+   "work": "EV03/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/calibration.py",
+   "work": "EV03/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/config.py",
+   "work": "EV03/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/dm_3seasons.py",
+   "work": "EV03/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/dm_test.py",
+   "work": "EV03/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/ensembles.py",
+   "work": "EV03/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/figures_paper.py",
+   "work": "EV03/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/hybrid_verdict.py",
+   "work": "EV03/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/metrics.py",
+   "work": "EV03/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/per_location_coverage.py",
+   "work": "EV03/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/phase_gate.py",
+   "work": "EV03/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/quantile_dump.py",
+   "work": "EV03/f014.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/raf_verdict.py",
+   "work": "EV03/f015.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_analysis_v2.py",
+   "work": "EV03/f016.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_baselines.py",
+   "work": "EV03/f017.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_benchmark.py",
+   "work": "EV03/f018.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_benchmark_v2.py",
+   "work": "EV03/f019.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_calibration.py",
+   "work": "EV03/f020.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_dl.py",
+   "work": "EV03/f021.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_figures.py",
+   "work": "EV03/f022.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_mist.py",
+   "work": "EV03/f023.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_multiseason.py",
+   "work": "EV03/f024.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/run_seasons.py",
+   "work": "EV03/f025.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/spatial.py",
+   "work": "EV03/f026.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/vintage_report.py",
+   "work": "EV03/f027.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/visualizer.py",
+   "work": "EV03/f028.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "evaluation/wp3_experiments.py",
+   "work": "EV03/f029.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "features/__init__.py",
+   "work": "EV03/f030.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "features/analogue.py",
+   "work": "EV03/f031.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "features/crosswalk.py",
+   "work": "EV03/f032.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "features/mobility.py",
+   "work": "EV03/f033.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "features/versioned_store.py",
+   "work": "EV03/f034.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "ingestion/__init__.py",
+   "work": "EV03/f035.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "ingestion/ilinet.py",
+   "work": "EV03/f036.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "ingestion/nhsn.py",
+   "work": "EV03/f037.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "ingestion/nhsn_shift.py",
+   "work": "EV03/f038.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "ingestion/vintage_delphi.py",
+   "work": "EV03/f039.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/__init__.py",
+   "work": "EV03/f040.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/_dl_common.py",
+   "work": "EV03/f041.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/analogue_blend.py",
+   "work": "EV03/f042.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/baseline.py",
+   "work": "EV03/f043.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/baseline_mechanistic.py",
+   "work": "EV03/f044.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/baseline_ml.py",
+   "work": "EV03/f045.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/baseline_stat.py",
+   "work": "EV03/f046.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/ensemble.py",
+   "work": "EV03/f047.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/mist_transformer.py",
+   "work": "EV03/f048.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/mist_v2.py",
+   "work": "EV03/f049.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/online_conformal.py",
+   "work": "EV03/f050.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/patch_tst.py",
+   "work": "EV03/f051.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/phase_stack.py",
+   "work": "EV03/f052.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/raf.py",
+   "work": "EV03/f053.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "models/tft.py",
+   "work": "EV03/f054.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "notebooks/00_data_exploration.ipynb",
+   "work": "EV03/f055.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "paper/extract_numbers.py",
+   "work": "EV03/f056.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "scripts/colab_run.py",
+   "work": "EV03/f057.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "scripts/colab_train.py",
+   "work": "EV03/f058.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "scripts/evaluate_submission.py",
+   "work": "EV03/f059.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV03",
+   "file": "scripts/reproduce.py",
+   "work": "EV03/f060.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/dataset.py",
+   "work": "EV04/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/diffusion/graph_algo.py",
+   "work": "EV04/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/diffusion/model.py",
+   "work": "EV04/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/diffusion/stgtransformer.py",
+   "work": "EV04/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/diffusion/ugnet.py",
+   "work": "EV04/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/steering/robust_ut.py",
+   "work": "EV04/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "algorithm/steering/robust_ut_si.py",
+   "work": "EV04/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "inference.py",
+   "work": "EV04/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "main.py",
+   "work": "EV04/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "prep_mechanistic_prior.py",
+   "work": "EV04/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "utils/__init__.py",
+   "work": "EV04/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "utils/common_utils.py",
+   "work": "EV04/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "utils/eval.py",
+   "work": "EV04/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV04",
+   "file": "utils/gpu_dispatch.py",
+   "work": "EV04/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV05",
+   "file": "model/Main.py",
+   "work": "EV05/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV05",
+   "file": "model/STOEP.py",
+   "work": "EV05/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV05",
+   "file": "model/Utils.py",
+   "work": "EV05/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV06",
+   "file": "neural_seir_pinn.py",
+   "work": "EV06/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV06",
+   "file": "preprocess_multimodal.py",
+   "work": "EV06/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV06",
+   "file": "train_evaluate.py",
+   "work": "EV06/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV07",
+   "file": "LSTM.py",
+   "work": "EV07/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/__init__.py",
+   "work": "EV08/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/config.py",
+   "work": "EV08/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/dashboard/__init__.py",
+   "work": "EV08/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/dashboard/app.py",
+   "work": "EV08/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/data/__init__.py",
+   "work": "EV08/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/data/download_data.py",
+   "work": "EV08/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/data/preprocess.py",
+   "work": "EV08/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/evaluate.py",
+   "work": "EV08/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/models/__init__.py",
+   "work": "EV08/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/models/ensemble.py",
+   "work": "EV08/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/models/seir_lstm.py",
+   "work": "EV08/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/train.py",
+   "work": "EV08/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV08",
+   "file": "src/train_ensemble.py",
+   "work": "EV08/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV09",
+   "file": "main.py",
+   "work": "EV09/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV10",
+   "file": "arima forecasting.py",
+   "work": "EV10/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV10",
+   "file": "arima parameter test.py",
+   "work": "EV10/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV10",
+   "file": "lstm forecasting.py",
+   "work": "EV10/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/AdaptiveSimilarity.py",
+   "work": "EV11/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/Decoder.py",
+   "work": "EV11/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/Encoder.py",
+   "work": "EV11/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/GCN_fusion.py",
+   "work": "EV11/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/mgru_cell.py",
+   "work": "EV11/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/mha.py",
+   "work": "EV11/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/ReGraFT_model/regraft_model.py",
+   "work": "EV11/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/Tester.py",
+   "work": "EV11/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/Tester_Hurdle.py",
+   "work": "EV11/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/Trainer.py",
+   "work": "EV11/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/Trainer_Hurdle.py",
+   "work": "EV11/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/data_formatters/__init__.py",
+   "work": "EV11/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/data_formatters/ts_dataset.py",
+   "work": "EV11/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/data_utils.py",
+   "work": "EV11/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/hurdle_model.py",
+   "work": "EV11/f014.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/main_Hurdle.py",
+   "work": "EV11/f015.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/main_Pipeline.py",
+   "work": "EV11/f016.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/mk_loader.py",
+   "work": "EV11/f017.py",
+   "status": "no result (timeout or crash)"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/plt_utils.py",
+   "work": "EV11/f018.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/plt_variable_importance.py",
+   "work": "EV11/f019.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "code/training_utils.py",
+   "work": "EV11/f020.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "data/x_data_aux/map.py",
+   "work": "EV11/f021.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV11",
+   "file": "data/x_data_unscaled/ren.py",
+   "work": "EV11/f022.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "advanced_features.py",
+   "work": "EV12/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "ai_explanation.py",
+   "work": "EV12/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "app.py",
+   "work": "EV12/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "data_preprocessing.py",
+   "work": "EV12/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "model.py",
+   "work": "EV12/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV12",
+   "file": "prophet_model.py",
+   "work": "EV12/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "model/DengueNet.py",
+   "work": "EV13/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/ChangeFeaturePickleToNp.py",
+   "work": "EV13/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/CloudThresholdSelection.py",
+   "work": "EV13/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/ExtractVitFeature.py",
+   "work": "EV13/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/GetCloudThreshold.py",
+   "work": "EV13/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/PrepareCases.py",
+   "work": "EV13/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/PrepareImages.py",
+   "work": "EV13/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/PrepareMetadata.py",
+   "work": "EV13/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "preprocess/SelectFeature.py",
+   "work": "EV13/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "py_script/Demo.py",
+   "work": "EV13/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "py_script/Evaluate.py",
+   "work": "EV13/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "py_script/Train.py",
+   "work": "EV13/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/CalculateMetric.py",
+   "work": "EV13/f012.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/DataPreprocess.py",
+   "work": "EV13/f013.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/ForFeatureEngineering.py",
+   "work": "EV13/f014.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/ForMobileNet.py",
+   "work": "EV13/f015.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/ModelUtil.py",
+   "work": "EV13/f016.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV13",
+   "file": "util/PlotFigure.py",
+   "work": "EV13/f017.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV14",
+   "file": "Deep_Learning_Models.py",
+   "work": "EV14/f000.py",
+   "status": "Failed!"
+  },
+  {
+   "ev": "EV15",
+   "file": "MLP/AutoMLP_REVISION.ipynb",
+   "work": "EV15/f000.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "MLP/AutoNHITS_REVISION.ipynb",
+   "work": "EV15/f001.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "MLP/NBEATS_REVISION.ipynb",
+   "work": "EV15/f002.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "RNN/AUTOLSTM_REVISION.ipynb",
+   "work": "EV15/f003.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "RNN/GRU_REVISION.ipynb",
+   "work": "EV15/f004.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "RNN/RNN_REVISION.ipynb",
+   "work": "EV15/f005.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "RNN/TCN_REVISION.ipynb",
+   "work": "EV15/f006.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Statistical/ARIMA_All_dates/ARIMA_PIPELINE.py",
+   "work": "EV15/f007.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Statistical/CES_All_dates/CES_PIPELINE.py",
+   "work": "EV15/f008.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Statistical/ETS_All_dates/ETS_PIPELINE.py",
+   "work": "EV15/f009.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Transformer/AutoInformer_REVISION.ipynb",
+   "work": "EV15/f010.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Transformer/AutoTFT_REVISION.ipynb",
+   "work": "EV15/f011.py",
+   "status": "success"
+  },
+  {
+   "ev": "EV15",
+   "file": "Transformer/AutoVanillaTransformer_REVISION.ipynb",
+   "work": "EV15/f012.py",
+   "status": "success"
+  }
+ ]
+}
