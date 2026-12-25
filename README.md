@@ -2,7 +2,7 @@
 
 Replication package for the Stage 2 Registered Report *Validation Scheme Failures in
 Machine Learning Pipelines: An Exploratory Study of Taxonomy, Performance Distortion,
-and Detectability* (Empirical Software Engineering; Stage 1 accepted at the ICSME 2026
+and Detectability* (Empirical Software Engineering. Stage 1 accepted at the ICSME 2026
 Registered Reports track).
 
 ## Contents
@@ -39,7 +39,6 @@ decimal on other versions; the reported conclusions do not depend on them.
 | Corpus and exclusion counts (Section 4.2) | `rq2/scripts/rq2_pipeline.py` | `rq2/outputs*/eligible_strata.csv`, `excluded_strata.csv`, `sampled_strata.csv` |
 | Stability check (Section 4.2) | `rq2/scripts/rq2_analysis.py` | `rq2/outputs/rq2_analysis.json` |
 | Table 8, Table 9, Table 11 (confusion matrices) | `rq3/scripts/rq3_analysis.py` | `rq3/outputs/rq3_results.json` |
-| Table 10 (causes of the 36 false negatives) | — | `rq3/RQ3_fn_classification.csv` |
 | Figure 3 (stability) | `rq2/scripts/stability_plot.py` | `paper/figures/fig_stability.pdf` |
 | Figure 4 (schemes and distortion) | `rq2/scripts/fig_schemes.py` | `paper/figures/fig_schemes.pdf` |
 
@@ -53,14 +52,6 @@ stability check uses 1,000 draws, seed 20261107. Permutation tests flip signs wi
 strata, B = 5,000. Tests are descriptive; no family-wise correction was applied, and the
 study is exploratory.
 
-## Known gaps
-
-- `rq3/RQ3_fn_classification.csv` records the cause assigned to each of the 36 false
-  negatives in Table 10. Verify every row before release; the working copy had
-  unassigned causes.
-- The RQ3 ground truth was coded by one author, with a second coder independently
-  recoding five pipelines. The 34 derivation pipelines in `rq1/` were double-coded and
-  carry Cohen's kappa; the evaluation set does not. See the deviations section of the paper.
 
 ## License
 

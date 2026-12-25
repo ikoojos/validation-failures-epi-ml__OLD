@@ -3,9 +3,9 @@ message: "If you use this replication package, please cite the paper."
 title: "Replication package: Validation Scheme Failures in Machine Learning Pipelines: An Exploratory Study of Taxonomy, Performance Distortion, and Detectability"
 type: software
 authors:
-  - family-names: "Iko-Ojo Simon"
-    given-names: "Emmanuel"
-    affiliation: "ICMC, University of Sao Paulo, Sao Carlos, Brazil"
+  - family-names: "Simon"
+    given-names: "Emmanuel Iko-Ojo"
+    affiliation: "Institute of Mathematics and Computer Sciences, University of São Paulo, São Carlos, Brazil"
   - family-names: "Emedolu"
     given-names: "Blessing Obianuju"
     affiliation: "Department of Computer Sciences, University of Jos, Jos, Nigeria"
@@ -13,13 +13,13 @@ authors:
     given-names: "Andre Carlos"
     affiliation: "ICMC, University of Sao Paulo, Sao Carlos, Brazil"
 license: MIT
-repository-code: "https://github.com/OWNER/REPO"   # TODO: set to the repository URL
+repository-code: "https://github.com/ikoojos/validation-failures-epi-ml"   
 preferred-citation:
   type: article
   title: "Validation Scheme Failures in Machine Learning Pipelines: An Exploratory Study of Taxonomy, Performance Distortion, and Detectability"
   authors:
-    - family-names: "Iko-Ojo Simon"
-      given-names: "Emmanuel"
+    - family-names: "Simon"
+      given-names: "Emmanuel Iko-Ojo"
     - family-names: "Emedolu"
       given-names: "Blessing Obianuju"
     - family-names: "Ponce de Leon Ferreira de Carvalho"
